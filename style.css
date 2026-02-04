@@ -1,0 +1,274 @@
+/* normalizacion */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /* mantiene ancho definido */
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    list-style: none;
+    text-decoration: none;
+    color: white;
+} 
+
+body {
+    background-color: cadetblue; 
+}
+
+header {
+    position: fixed; /* fija header al top */
+    top: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 3%;
+    background-color: transparent;
+    z-index: 101;
+}
+
+.logoInicio {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+
+.navList {
+    display: flex;
+}
+
+.navList a {
+    margin-left: 60px;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: all .5 ease-in-out; /* transicion que cambia todas las caracteristicas, duracion, tipo y delay */
+}
+
+.navList a:hover {
+    font-weight: 900;
+    border-bottom: 2px solid black;
+}
+
+#menuIcon {
+    display: none; /*solo se ve en pagina colapasada horizontal */
+}
+
+#menuIcon {
+    font-size: 40px;
+    z-index: 101;
+    cursor: pointer;
+}
+
+
+
+
+#menuToggle {
+    display: none; /* oculto el checkbox */
+}
+
+.menuIconToggle {
+    display: none;
+}
+
+.hero {
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(245.59deg, #31494e 0%, #385e70 25%, #131313 75%);
+    position: relative;
+    padding: 0 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    z-index: 100;
+    
+}
+
+.heroText h5 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+
+}
+
+.heroText h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    
+}
+
+.heroText h1 {
+    font-size: 44px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    
+}
+
+.heroText p {
+    margin-bottom: 40px;
+}
+
+.heroText a {
+    display: inline-block;
+    background-color: rgb(179, 179, 179);
+    padding: 15px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    font-weight: 800;
+    border: 1px solid transparent;
+    transition: all .4s ease;
+}
+
+.heroText a:hover{
+    background-color: transparent;
+    border: 1px solid wheat;
+    transform: translateX(5px);
+
+}
+
+.heroImg img {
+    width: 420px;          
+    height: 420px;       
+    object-fit: cover;    
+    border-radius: 50%;    
+    margin: 10% 0 0 10%;
+    transition: all .5s ease;
+}
+.heroImg img:hover {
+    width: 500px;
+    height: 500px;
+    opacity: 0.6;
+}
+
+.icons {
+    position: absolute;
+    top: 50vh;
+    padding: 0 3%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.icons i {
+    display: block;
+    font-size: 24px;
+    margin: 26px 0;
+    left: 3%;
+    transition: all 0.5s ease;
+    
+}
+
+.icons i:hover {
+    color: azure;
+    transform: translateY(-5px);
+}
+
+.scrollDown {
+    position: absolute;
+    bottom: 6%;
+    right: 4%;
+    z-index: 100;
+}
+
+.scrollDown i {
+    display: block;
+    padding: 12px;
+    font-size: 20px;
+    border: 1px solid white;
+    background-color: #385e70;
+    border-radius: 15px;
+    transition: all .4s ease;
+}
+
+.scrollDown i:hover{
+    transform: translatey(15px);
+}
+
+/* MEDIA QUERIES */
+
+@media (max-width:992px) {
+
+    section{
+        padding: 0 3%;
+        transition: .2s;
+    }
+
+    .heroText{
+        padding-top: 0;
+    }
+
+    .heroImg{
+        text-align: center;
+    }
+
+    .heroImg img {
+        width: 80%;
+        height: 80%;
+    }
+
+    .heroText p{
+        font-size: 70%;
+    }
+
+    .icons {
+        display: none;
+
+    }
+    
+}
+
+@media (max-width:600px){
+
+    .menuIconToggle {
+        display: block;
+
+    }
+
+    #menuIconToggle {
+        display: block;
+        z-index: 100;
+    }
+
+    .heroText{
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .heroImg {
+        margin: 0;
+    }
+
+    .hero {
+        height: 100vh;
+        gap: 1rem;
+        grid-template-columns: 1fr;
+    }
+
+    .navList {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 200px;
+        height: 180px;
+        background-color: #385e70;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 20px;
+        transition: all .9s ease;
+        border: 1px solid snow;
+        border-radius: 15px;
+    }
+
+    .navList a {
+        display: block;
+        margin: 7px 0;
+    }
+
+    #menuToggle:checked + label.menuIconToggle + ul {
+        right: 0;
+    }
+
+}
